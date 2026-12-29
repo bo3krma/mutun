@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المتون الشافعية والحنبلية وشروحها</title>
+<meta name="description" content="متون الفقه الشافعي والحنبلي جملة جملة أو بابًا بابًا، وتحت كل موضع شروح مذهبه بنصها.">
+<meta property="og:title" content="المتون الشافعية والحنبلية وشروحها">
+<meta property="og:description" content="متون الفقه الشافعي والحنبلي جملة جملة أو بابًا بابًا، وتحت كل موضع شروح مذهبه بنصها.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b5a60">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="المتون">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1b1d);--ink:light-dark(#14201f,#e6efed);--soft:light-dark(#50605f,#9db3b0);
+--tile:light-dark(#0b5a60,#0f4a50);--ontile:#ffffff;--pale:light-dark(#e2f1f0,#14292c);--line:light-dark(#c3d9d7,#28444a);
+--red:light-dark(#b0122b,#ff8d96);--link:light-dark(#0b5a60,#7fd3d0);--fs:20px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;padding:0 14px;border-radius:8px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+a{color:var(--link)}
+.wrap{max-width:820px;margin:0 auto;padding-inline:16px}
+.ruq{font-family:"Aref Ruqaa","Amiri",serif;font-weight:700}
+
+.top{background:var(--tile);color:var(--ontile)}
+.top .wrap{display:flex;align-items:center;gap:4px;min-height:56px}
+.top b{flex:1;font-size:17px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top button{padding:0 10px;font-weight:600}
+
+/* home */
+.hero{background:var(--tile);color:var(--ontile);padding:28px 0 34px}
+.hero h1{margin:0 0 4px;font-size:clamp(34px,9vw,52px);line-height:1.25}
+.hero p{margin:0;font-size:16px;max-width:46ch}
+.hero h2{font-size:24px;margin:28px 0 0;padding-top:16px;border-top:1.5px solid rgb(255 255 255/.35)}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.book{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;aspect-ratio:3/4.3;padding:14% 8% 10%;border-radius:4px 10px 10px 4px;color:#fff;background:var(--c);box-shadow:inset -9px 0 0 rgb(0 0 0/.22),inset -11px 0 0 rgb(255 255 255/.16),0 8px 0 -3px rgb(0 0 0/.25)}
+.book::before{content:"";position:absolute;inset:8px 19px 8px 8px;border:1.5px solid rgb(255 255 255/.55);border-radius:3px 6px 6px 3px;pointer-events:none}
+.book span{font-size:clamp(19px,5.6vw,34px);line-height:1.35;padding-inline-start:9px}
+.book small{font-size:13px;line-height:1.4;padding-inline-start:9px}
+.search{margin:22px 0 0}
+input[type=search]{width:100%;min-height:48px;font-size:16px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+h2{font-size:20px;line-height:1.4;margin:28px 0 8px}
+.resume{display:block;width:100%;text-align:start;background:var(--pale);padding:12px 14px;margin-top:18px;border-radius:10px}
+.resume small,.rows small{display:block;color:var(--soft);font-size:14px}
+.rows{list-style:none;margin:0;padding:0}
+.rows button{display:block;width:100%;text-align:start;padding:11px 2px;border-bottom:1px solid var(--line);border-radius:0;line-height:1.6}
+.note{color:var(--soft);font-size:15px}
+
+/* mode choice */
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.modes button{text-align:start;padding:14px;border:2px solid var(--line);line-height:1.5;border-radius:10px}
+.modes b{display:block;font-size:19px}
+.modes small{color:var(--soft);font-size:14px;display:block}
+.modes [aria-pressed=true]{background:var(--tile);border-color:var(--tile);color:#fff}
+.modes [aria-pressed=true] small{color:#fff}
+.babs button{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.babs button small{flex:none}
+
+/* reader */
+.matn{background:var(--pale)}
+.matn .wrap{padding-block:14px 16px}
+.crumb{font-size:14px;color:var(--soft);margin:0 0 4px}
+.matn p.m{font-family:"Amiri",serif;font-weight:700;color:var(--red);font-size:calc(var(--fs) + 6px);line-height:1.75;margin:0}
+.matn p.m.long{font-size:calc(var(--fs) + 2px)}
+.matn p.m button{display:inline;min-height:0;padding:0;font:inherit;color:inherit;text-align:start;border-radius:3px}
+.matn .clip{max-height:9.2em;overflow:hidden;mask-image:linear-gradient(#000 70%,transparent)}
+.more{color:var(--link);font-weight:600;padding:0}
+.tabs{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+.groups{display:flex;gap:4px;padding-top:6px}
+.groups button{flex:1 1 auto;padding:0 6px;font-weight:600;font-size:15px;color:var(--soft);border-radius:0;border-bottom:3px solid transparent}
+.groups [aria-pressed=true]{color:var(--ink);border-color:var(--red)}
+.groups :disabled{opacity:.45;cursor:default}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;background:var(--pale);font-size:15px;padding:0 13px}
+.chips [aria-pressed=true]{background:var(--tile);color:#fff;font-weight:600}
+article h2{font-size:24px;margin:20px 0 0;line-height:1.4}
+article h3{font-size:16px;margin:22px 0 6px;color:var(--soft);line-height:1.5;font-weight:600}
+.by{margin:0;color:var(--soft);font-size:14px}
+.warn{background:var(--pale);border-radius:8px;padding:8px 12px;font-size:14px;margin:12px 0 0}
+.txt{font-family:"Amiri",serif;font-size:var(--fs);line-height:2}
+.txt p{margin:10px 0;overflow-wrap:break-word;white-space:pre-line}
+.txt b{color:var(--red)}
+.matn .rawd p.m,.matn .rawd p.m button{color:var(--ink);font-weight:400}
+.matn .rawd p.m b{color:var(--red);font-weight:700}
+.matn .src{margin-top:8px}
+.rows h3{margin:18px 0 0;font-size:17px;color:var(--link)}
+.txt .hd{font-weight:700;color:var(--link)}
+.txt i{font:13px/1 "Noto Sans Arabic",sans-serif;color:var(--soft);padding-inline:4px;white-space:nowrap}
+.src{font-size:14px;margin:4px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}
+.src button{padding:0;color:var(--link);font-size:14px}
+.passage+.passage{border-top:1px solid var(--line);margin-top:14px}
+.next{display:block;width:100%;background:var(--tile);color:#fff;font-weight:600;margin:22px 0 0;padding:10px 14px;min-height:52px;border-radius:10px;line-height:1.5}
+.pager{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);z-index:3;margin-top:28px}
+.pager .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-block:6px;padding-bottom:max(6px,env(safe-area-inset-bottom,0px))}
+.pager button{font-weight:600;color:var(--link);background:var(--pale)}
+.pager button:disabled{opacity:.4;cursor:default}
+.pager span{font-size:14px;color:var(--soft);text-align:center}
+dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);width:min(440px,calc(100vw - 32px));padding:18px}
+dialog::backdrop{background:rgb(0 0 0/.5)}
+dialog h2{margin:0 0 10px}
+.set{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 0}
+.set button{background:var(--pale);font-weight:600}
+.set [aria-pressed=true]{background:var(--tile);color:#fff}
+.toast{position:fixed;inset-inline:16px;bottom:76px;margin:auto;width:fit-content;background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:8px;z-index:9}
+footer{padding:26px 0 40px}
+@media(min-width:700px){.book{padding-inline:10%}.shelf{gap:22px;max-width:640px}}
+@media(max-width:380px){.shelf{gap:8px}.book{padding-inline:4%}}
+</style>
+</head>
+<body>
+<header class="top" id="bar" hidden><div class="wrap"><button id="back" type="button">رجوع</button><b id="ttl"></b><button id="setb" type="button">الخط</button></div></header>
+<main id="app"><section class="hero"><div class="wrap"><h1 class="ruq">المتون وشروحها</h1><p id="load">يجري فتح المتون</p></div></section></main>
+<dialog id="dlg" aria-labelledby="dlgt"><h2 id="dlgt">إعدادات القراءة</h2>
+<div class="set"><span>حجم الخط</span><span><button type="button" id="fm" aria-label="تصغير الخط">أصغر</button> <button type="button" id="fp" aria-label="تكبير الخط">أكبر</button></span></div>
+<div class="set"><span>تشكيل النصوص</span><button type="button" id="tk" aria-pressed="true">ظاهر</button></div>
+<button type="button" class="next" id="dc">تم</button></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i), app=$('app');
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AR=n=>String(n??'').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const INFO={
+ s:{t:'سفينة النجاة',a:'سالم بن سمير الحضرمي',c:'#a3142c'},
+ m:{t:'المقدمة الحضرمية',a:'عبد الله بافضل الحضرمي',c:'#14708a'},
+ a:{t:'متن أبي شجاع',a:'أحمد بن الحسين الأصفهاني',c:'#4a3a86'},
+ d:{t:'دليل الطالب',a:'مرعي بن يوسف الكرمي',c:'#2d6a3a',h:1},
+ z:{t:'زاد المستقنع',a:'موسى بن أحمد الحجاوي',c:'#8a4b12',h:1}};
+/* the two madhhabs never share a book: every matn reads only from its own list */
+const MZ=[{t:'الشافعية',m:'sma',o:['K','9973','26535','35120','6121','6140','21599','2186','11444','9059','3565','963','6146','7891','1711','1673','1665','1442','11036','2863']},
+ {t:'الحنابلة',m:'dz',o:['96876','30147','5463','30066','97809','147658','12216','10649','6910','21731','21609','622','21693','21677','137','17437','10657','201','13572','4268']}];
+const mz=k=>INFO[k].h?1:0;
+const TN={s:'',d:'نص الدليل من طبعة الشاملة، وصُحح ما فيها من أخطاء الطباعة وضُبط بالشكل على متنه المطبوع مع حاشية «فتح وهاب المآرب». و«مسلك الراغب» المتاح ينتهي عند باب الوكالة.',z:'نص الزاد من تحقيق العسكر، وضُبط بالشكل على متنه في «الروض المربع»، وخطبته من الروض. و«الشرح الممتع» لابن عثيمين معاصر، يذكر المذهب ثم قد يختار غيره.'};
+const G=['شروح المتن','كتب المذهب','كتب الحديث'];
+let store={}; try{store=JSON.parse(localStorage.getItem('mutun')||'{}')||{}}catch{}
+const save=()=>{try{localStorage.setItem('mutun',JSON.stringify(store))}catch{}};
+store.fs??=20; store.tk??=true; store.mode??={}; store.bk??=[store.book]; /* last opened book, one per madhhab */
+const applyFs=()=>document.documentElement.style.setProperty('--fs',store.fs+'px');
+applyFs();
+let IX=null,cur=null,limit=6; const cache=new Map();
+const strip=s=>s.replace(/[\u064b-\u0652\u0670\u0640]/g,'');
+const V=s=>store.tk?s:strip(s);
+const norm=s=>strip(s).replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064a ]/g,' ').replace(/\s+/g,' ').trim();
+const cnt=(n,one,two,few,many)=>n===1?one:n===2?two:(n%100>=3&&n%100<=10)?AR(n)+' '+few:AR(n)+' '+many;
+const matn=k=>IX.m.find(x=>x.id===k);
+const len=f=>typeof f[2]==='number'?f[2]:f[2].length;
+const mk=s=>E(s).replace(/\u0001/g,'<b>').replace(/\u0002/g,'</b>');
+const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
+const toast=t=>{const o=$('toast');o.textContent=t;o.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>o.hidden=true,1800)};
+
+async function get(f){
+  const [n,i]=IX.p[f]; /* each data file holds several chapters, one per line */
+  if(!cache.has(n)){
+    cache.set(n,fetch('d/'+n+'.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}));
+    cache.get(n).catch(()=>cache.delete(n));
+    if(cache.size>8)cache.delete(cache.keys().next().value);
+  }
+  return (await cache.get(n))[i];
+}
+function head(t){$('bar').hidden=!t;$('ttl').textContent=t||''}
+
+function home(){
+  head('');
+  const L=store.last&&INFO[store.last.k]&&matn(store.last.k).f[store.last.f]?store.last:null;
+  app.innerHTML=`<section class="hero"><div class="wrap"><h1 class="ruq">المتون وشروحها</h1>
+  <p>افتح المتن واقرأه جملة جملة أو بابًا بابًا، وتحت كل موضع كلام شراح مذهبه بنصه.</p>
+  ${MZ.map(z=>`<h2>متون ${z.t}</h2><div class="shelf">${[...z.m].map(k=>`<button type="button" class="book" style="--c:${INFO[k].c}" data-go="${k}"><span class="ruq">${INFO[k].t}</span><small>${INFO[k].a}</small></button>`).join('')}</div>`).join('')}</div></section>
+  <div class="wrap">
+  ${L?`<button type="button" class="resume" data-go="${L.h}"><b>تابع القراءة: ${E(INFO[L.k].t)}</b><small>${E(matn(L.k).f[L.f][1])}</small></button>`:''}
+  <div class="search"><label for="q"><b>ابحث في المتون الخمسة</b></label><input type="search" id="q" placeholder="مثل: المسح على الخفين" autocomplete="off"></div>
+  <ul class="rows" id="res"></ul>
+  <footer>${MZ.map(z=>`<h2>كتب ${z.t}</h2>${G.map((g,i)=>`<p><b>${g}:</b> ${z.o.filter(b=>IX.b[b].g===i).map(b=>`${E(IX.b[b].f||IX.b[b].t)} ل${E(IX.b[b].a).replace(/^ال/,'ل')}`).join('، ')}.</p>`).join('')}`).join('')}
+  <p>المذهبان مفصولان: لا يظهر تحت متون الشافعية إلا كتب الشافعية، ولا تحت متون الحنابلة إلا كتب الحنابلة، وكذلك كتب الحديث بحسب مذهب مؤلفها.</p>
+  <h2>كيف رُبطت النصوص</h2>
+  <p>شروح المتن نفسه موضوعة تحت عبارتها كما رتبها الشارح. أما كتب المذهب وكتب الحديث فليست شروحًا لهذه المتون، فاختيرت مواضعها آليًا بحسب المسألة، وقد يقع فيها موضع بعيد عن المقصود أو يفوت موضع مهم. ارجع إلى رابط الصفحة عند الحاجة إلى السياق.</p>
+  <p>حُذفت من الشروح التقريرات العقدية على طريقة الأشاعرة، وعلامة […] في النص موضع الحذف.</p>
+  <p class="note">النصوص منقولة من المكتبة الشاملة، ومتن السفينة وكاشفة السجا من موقع fatihsyuhud.org. لم تُقابل على المطبوع، فقد يبقى فيها خطأ طباعي من المصدر. متن أبي شجاع صُحح في مواضع يسيرة على فتح القريب والإقناع. عناوين الفصول وتقسيم الجمل للتيسير وليست كلها من المتن. ${TN.d} ${TN.z} حواشي المحققين غير منقولة.</p></footer></div>`;
+  const q=$('q'),res=$('res');
+  q.oninput=()=>{
+    const w=norm(q.value).split(' ').filter(x=>x.length>1); if(!w.length){res.innerHTML='';return}
+    const has=s=>{const n=norm(s);return w.every(x=>n.includes(x))};
+    res.innerHTML=MZ.map(z=>{const out=[]; let total=0;
+      for(const k of z.m)matn(k).f.forEach((f,i)=>{
+        if(has(f[1])){total++;out.push([0,k,i,-1,f[1]])}
+        f[2].forEach((s,j)=>{if(has(s)){total++;out.push([1,k,i,j,s])}})});
+      if(!total)return '';
+      out.sort((a,b)=>a[0]-b[0]);
+      return `<li><h3>${z.t}</h3></li>`+out.slice(0,30).map(([,k,i,j,s])=>`<li><button type="button" data-go="${k}-${i+1}${j<0?'':'-'+(j+1)}">${j<0?'<b>'+E(s)+'</b>':E(s)}<small>${INFO[k].t}، ${E(matn(k).f[i][1])}</small></button></li>`).join('')+(total>30?`<li class="note">ظهر أول ٣٠ من ${AR(total)}. زد كلمة لتضييق البحث.</li>`:'')}).join('')||'<li class="note">لا توجد نتيجة بهذا اللفظ في المتون.</li>';
+  };
+}
+
+function toc(k){
+  const m=matn(k),mode=store.mode[k]||'j'; head(INFO[k].t);
+  let last=null; const n=m.f.reduce((a,f)=>a+len(f),0);
+  app.innerHTML=`<div class="wrap"><div class="modes" role="group" aria-label="طريقة القراءة">
+  <button type="button" data-mode="j" aria-pressed="${mode==='j'}"><b>جملة جملة</b><small>${AR(n)} جملة، والشرح تحت كل واحدة</small></button>
+  <button type="button" data-mode="b" aria-pressed="${mode==='b'}"><b>باب باب</b><small>${cnt(m.f.length,'باب','بابان','أبواب','بابًا')}، والشرح تحت الباب كله</small></button></div>
+  ${TN[k]?`<p class="note">${TN[k]}</p>`:''}
+  <ul class="rows babs">${m.f.map((f,i)=>{let h='';if(f[0]!==last){last=f[0];h=`<li><h2>${E(f[0])}</h2>${k==='s'&&f[0]==='الصوم'?'<p class="note">قسم الصوم زاده الشيخ نووي الجاوي على السفينة، كما صرح في آخر كلامه على الزكاة في كاشفة السجا.</p>':''}</li>`}
+   return h+`<li><button type="button" data-go="${k}-${i+1}${mode==='j'?'-1':''}">${E(f[1])}<small>${cnt(len(f),'جملة','جملتان','جمل','جملة')}</small></button></li>`}).join('')}</ul></div>`;
+  app.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{store.mode[k]=b.dataset.mode;save();const y=scrollY;toc(k);scrollTo(0,y)});
+}
+
+const para=x=>{const a=Array.isArray(x),s=a?x[0]:x,h=s.startsWith('\u0003');
+  return (a?`<i>[ص ${AR(x[1])}]</i> `:'')+(h?`<span class="hd">${E(V(s.slice(1)))}</span>`:E(V(s)).replace(/\u0001/g,'<b>').replace(/\u0002/g,'</b>'))};
+const plain=s=>s.replace(/[\u0001-\u0003]/g,'');
+const vol=(v,n)=>[v&&v!=='0'?'ج '+AR(v):'',n?'ص '+AR(n):''].filter(Boolean).join('، ');
+const url=(b,p)=>b==='K'?IX.u[p]:`https://shamela.ws/book/${encodeURIComponent(b)}/${encodeURIComponent(p)}`;
+const src=(b,y,ids)=>`<p class="src"><span>${E(IX.b[b].t)}${vol(y[0],y[1])?'، '+vol(y[0],y[1]):''}</span><a href="${E(url(b,y[2]))}" target="_blank" rel="noopener">افتح الصفحة في المصدر</a><button type="button" data-copy="${ids}">نسخ النص مع العزو</button></p>`;
+
+/* books that have something for this place: {book:[block indexes]} */
+function found(a,x,j,k){
+  const o={},own=new Set(MZ[mz(k)].o);
+  for(const d of [a,x])for(let [b,v] of Object.entries(d?.c||{})){
+    if(!own.has(b))continue;
+    if(k==='r')v=b==='12216'?{b:v.b,m:a.h}:{b:v.b,m:a.z.map(q=>v.m[q])}; /* the Rawd shares the Zad's chapters */
+    let ids; if(j<0)ids=v.b.map((_,i)=>i); else{const z=v.m[j];ids=Array.isArray(z)?z:z<0?[]:[z]}
+    if(ids.length)o[b]={v,ids};
+  } return o;
+}
+
+async function read(k,i,j){
+  const m=matn(k),f=m.f[i]; if(!f||j>=len(f))return toc(k);
+  const key=k+i+'/'+j; cur={key,k,i,j}; limit=6; head(INFO[k].t);
+  store.last={k,f:i,h:location.hash.slice(1)}; save();
+  const long=j<0,sh=INFO[k].sh;
+  const body=S=>long?`<p class="m long">${S.map((s,q)=>`<button type="button" data-go="${k}-${i+1}-${q+1}">${mk(s)}</button>`).join(' ')}</p>`:`<p class="m${S[j].length>160?' long':''}">${mk(S[j])}</p>`;
+  let mt='<p class="note">يجري فتح النص</p>',clip=false;
+  if(!sh){mt=body(f[2]);clip=long&&f[2].join(' ').length>420}
+  app.innerHTML=`<section class="matn"><div class="wrap"><p class="crumb">${E(f[0])}، ${E(f[1])}</p><div id="mt" class="${clip?'clip':''}${sh?' rawd':''}">${mt}</div>${clip?'<button type="button" class="more" id="mm">اعرض المتن كاملًا</button>':''}${long?`<p class="crumb" style="margin:6px 0 0">المس أي جملة لترى ${sh?'حاشيتها':'شرحها'} وحدها.</p>`:''}</div></section>
+  <nav class="tabs" aria-label="الشروح"><div class="wrap"><div class="groups" id="grp"></div><div class="chips" id="chips"></div></div></nav>
+  <div class="wrap"><article id="art"><p class="note">يجري فتح الشروح</p></article></div>
+  <div class="pager"><div class="wrap"><button type="button" id="pv">السابق</button><span id="ps"></span><button type="button" id="nx">التالي</button></div></div>`;
+  const open=()=>{if($('mm'))$('mm').onclick=()=>{$('mt').classList.remove('clip');$('mm').remove()}}; open();
+  pager(k,i,j,m); scrollTo(0,0);
+  try{
+    const a=await get(k+i); if(cur.key!==key)return; cur.a=a;
+    if(sh){
+      const mt=$('mt'),p=long?null:a.p[j]; mt.innerHTML=body(a.s)+(p?`<p class="src"><span>الروض المربع${p[1]?'، '+vol(p[2],p[1]):''}</span><a href="https://shamela.ws/book/147658/${p[0]}" target="_blank" rel="noopener">افتح الصفحة في المصدر</a></p>`:'');
+      if(long&&a.s.join(' ').length>600){mt.classList.add('clip');mt.insertAdjacentHTML('afterend','<button type="button" class="more" id="mm">اعرض النص كاملًا</button>');open()}
+    }
+    draw(); const x=await get((k==='r'?'z':k)+i+'x'); if(cur.key!==key)return; cur.x=x; draw(true);
+  }catch(e){if(cur.key===key){$('art').innerHTML='<p class="note">تعذر فتح الشروح. تحقق من الاتصال ثم أعد المحاولة.</p><button type="button" class="next" id="re">أعد المحاولة</button>';$('re').onclick=route}}
+}
+function pager(k,i,j,m){
+  const P=$('pv'),N=$('nx'); let p,n;
+  if(j<0){p=i>0?`${k}-${i}`:null;n=i<m.f.length-1?`${k}-${i+2}`:null;P.textContent='الباب السابق';N.textContent='الباب التالي';$('ps').textContent=`${AR(i+1)} من ${AR(m.f.length)}`}
+  else{const L=len(m.f[i]);
+    p=j>0?`${k}-${i+1}-${j}`:i>0?`${k}-${i}-${len(m.f[i-1])}`:null;
+    n=j<L-1?`${k}-${i+1}-${j+2}`:i<m.f.length-1?`${k}-${i+2}-1`:null;
+    P.textContent='السابقة';N.textContent='الجملة التالية';$('ps').textContent=`${AR(j+1)} من ${AR(L)}`}
+  P.disabled=!p;N.disabled=!n;P.onclick=()=>go(p);N.onclick=()=>go(n);
+}
+function draw(second){
+  const F=found(cur.a,cur.x,cur.j,cur.k), z=mz(cur.k), have=MZ[z].o.filter(b=>F[b]); cur.F=F; cur.have=have;
+  if(!cur.sel||!F[cur.sel]){
+    if(!second||!cur.sel){const w=store.bk[z];cur.sel=F[w]?w:(!cur.x&&w&&IX.b[w]&&IX.b[w].g>0?have[0]:have.find(b=>IX.b[b].g===(IX.b[w]?.g??0))||have[0])}}
+  else if(second&&F[store.bk[z]]&&!cur.touched)cur.sel=store.bk[z];
+  tabs(); if(!second||cur.sel!==cur.drawn)text(); else nextBtn();
+}
+function tabs(){
+  const {have,sel}=cur,g=sel?IX.b[sel].g:0;
+  $('grp').innerHTML=G.map((t,i)=>{const n=have.filter(b=>IX.b[b].g===i).length;return `<button type="button" data-g="${i}" aria-pressed="${i===g}" ${n?'':'disabled'}>${t}</button>`}).join('');
+  $('chips').innerHTML=have.filter(b=>IX.b[b].g===g).map(b=>`<button type="button" data-b="${b}" aria-pressed="${b===sel}">${E(IX.b[b].t)}</button>`).join('');
+  $('grp').querySelectorAll('button').forEach(b=>b.onclick=()=>pick(have.find(z=>IX.b[z].g===+b.dataset.g)));
+  $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>pick(b.dataset.b));
+  const on=$('chips').querySelector('[aria-pressed=true]'); if(on){const c=$('chips');c.scrollLeft+=on.getBoundingClientRect().left-c.getBoundingClientRect().left-(c.clientWidth-on.clientWidth)/2}
+}
+function pick(b){
+  if(!b)return; cur.sel=b;cur.touched=true;limit=6;store.bk[mz(cur.k)]=b;save();tabs();text();
+  const t=document.querySelector('.tabs').parentElement.querySelector('.matn').offsetHeight+$('bar').offsetHeight; if(scrollY>t)scrollTo(0,t);
+}
+function text(){
+  const b=cur.sel,art=$('art'); cur.drawn=b;
+  if(!b){art.innerHTML=cur.x?'<p class="note">لا يوجد لهذا الموضع نص في الكتب المجموعة.</p>':'<p class="note">يجري فتح الشروح</p>';return}
+  const {v,ids}=cur.F[b],B=IX.b[b],n=cur.a.s.length; let w='';
+  if(cur.j>=0&&B.g===0&&!Array.isArray(v.m[cur.j])){
+    const z=v.m[cur.j],same=v.m.map((q,i)=>q===z?i:-1).filter(i=>i>=0);
+    if(same.length>1)w=`<p class="warn">جمع الشارح هذه الجملة مع ما جاورها، فالكلام الآتي على: ${E(plain(cur.a.s[same[0]]).slice(0,50))}${same.length>1?' … إلى: '+E(plain(cur.a.s[same.at(-1)]).slice(0,50)):''}</p>`;
+  }
+  if(B.g>0)w=`<p class="warn">مواضع متصلة بالمسألة، اختيرت آليًا وليست شرحًا لهذا المتن.</p>`;
+  const flow=B.g===0, show=ids.slice(0,flow?limit*(cur.j<0?3:1):limit);
+  art.innerHTML=`<h2 class="ruq">${E(B.t)}</h2><p class="by">${E(B.a)}${B.d?'، '+E(B.d):''}</p>${w}`+
+   show.map(q=>{const y=v.b[q];return `<section class="passage">${y[4]?`<h3>${E(y[4])}</h3>`:''}<div class="txt">${y[3].map(p=>`<p>${para(p)}</p>`).join('')}</div>${src(b,y,q)}</section>`}).join('')+
+   (show.length<ids.length?`<button type="button" class="more" id="mo">اعرض المزيد (بقي ${AR(ids.length-show.length)})</button>`:'')+'<div id="nb"></div>';
+  if($('mo'))$('mo').onclick=()=>{limit+=6;const y=scrollY;text();scrollTo(0,y)};
+  art.querySelectorAll('[data-copy]').forEach(o=>o.onclick=async()=>{
+    const y=v.b[o.dataset.copy],t=y[3].map(p=>(Array.isArray(p)?p[0]:p).replace(/[\u0001-\u0003]/g,'')).map(V).join('\n')+`\n[${B.t}، ${B.a}${vol(y[0],y[1])?'، '+vol(y[0],y[1]):''}]`;
+    try{await navigator.clipboard.writeText(t);toast('نُسخ النص')}catch{toast('تعذر النسخ، حدد النص وانسخه يدويًا')}});
+  nextBtn();
+}
+function nextBtn(){
+  const o=$('nb'); if(!o)return; const n=cur.have[cur.have.indexOf(cur.sel)+1];
+  o.innerHTML=n?`<button type="button" class="next">الكتاب التالي: ${E(IX.b[n].t)}</button>`:'<p class="note">هذا آخر كتاب في هذا الموضع.</p>';
+  if(n)o.firstChild.onclick=()=>pick(n);
+}
+
+function route(){
+  const h=location.hash.slice(1),p=/^([smadz])(?:-(\d+))?(?:-(\d+))?$/.exec(h);
+  if(!p){home();scrollTo(0,0);return}
+  if(!p[2]){toc(p[1]);scrollTo(0,0);return}
+  if(p[3]||true)store.mode[p[1]]=p[3]?'j':'b';
+  read(p[1],+p[2]-1,p[3]?+p[3]-1:-1);
+}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+$('back').onclick=()=>{const p=location.hash.slice(1).split('-');go(p.length>1?p[0]:'')};
+$('setb').onclick=()=>$('dlg').showModal();
+$('dc').onclick=()=>$('dlg').close();
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+const fs=d=>{store.fs=Math.min(34,Math.max(16,store.fs+d));applyFs();save()};
+$('fm').onclick=()=>fs(-2);$('fp').onclick=()=>fs(2);
+const tk=()=>{$('tk').textContent=store.tk?'ظاهر':'مخفي';$('tk').setAttribute('aria-pressed',store.tk)};tk();
+$('tk').onclick=()=>{store.tk=!store.tk;save();tk();if(cur?.a&&$('art')){const y=scrollY;text();scrollTo(0,y)}};
+addEventListener('hashchange',()=>IX&&route());
+fetch('index.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{IX=j;route()}).catch(()=>{$('load')&&($('load').textContent='تعذر فتح المتون. أعد تحميل الصفحة.')});
+}
+</script>
+</body>
+</html>
