@@ -2,10 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>المتون الشافعية والحنبلية وشروحها</title>
-<meta name="description" content="متون الفقه الشافعي والحنبلي جملة جملة أو بابًا بابًا، وتحت كل موضع شروح مذهبه بنصها.">
-<meta property="og:title" content="المتون الشافعية والحنبلية وشروحها">
-<meta property="og:description" content="متون الفقه الشافعي والحنبلي جملة جملة أو بابًا بابًا، وتحت كل موضع شروح مذهبه بنصها.">
+<title>المتون الشافعية والحنبلية والمالكية وشروحها</title>
+<meta name="description" content="متون الفقه الشافعي والحنبلي والمالكي جملة جملة أو بابًا بابًا، وتحت كل موضع شروح مذهبه بنصها.">
+<meta property="og:title" content="المتون الشافعية والحنبلية والمالكية وشروحها">
+<meta property="og:description" content="متون الفقه الشافعي والحنبلي والمالكي جملة جملة أو بابًا بابًا، وتحت كل موضع شروح مذهبه بنصها.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b5a60">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -151,12 +151,19 @@ const INFO={
  m:{t:'المقدمة الحضرمية',a:'عبد الله بافضل الحضرمي',c:'#14708a'},
  a:{t:'متن أبي شجاع',a:'أحمد بن الحسين الأصفهاني',c:'#4a3a86'},
  d:{t:'دليل الطالب',a:'مرعي بن يوسف الكرمي',c:'#2d6a3a',h:1},
- z:{t:'زاد المستقنع',a:'موسى بن أحمد الحجاوي',c:'#8a4b12',h:1}};
+ z:{t:'زاد المستقنع',a:'موسى بن أحمد الحجاوي',c:'#8a4b12',h:1},
+ n:{t:'المرشد المعين',a:'عبد الواحد بن عاشر',c:'#7a2f45',h:2},
+ q:{t:'الرسالة',a:'ابن أبي زيد القيرواني',c:'#5d5a14',h:2},
+ k:{t:'مختصر خليل',a:'خليل بن إسحاق الجندي',c:'#22527a',h:2}};
 /* the two madhhabs never share a book: every matn reads only from its own list */
 const MZ=[{t:'الشافعية',m:'sma',o:['K','9973','26535','35120','6121','6140','21599','2186','11444','9059','3565','963','6146','7891','1711','1673','1665','1442','11036','2863','92','23582','14827','1385','41','8473']},
- {t:'الحنابلة',m:'dz',o:['96876','30147','5463','30066','97809','147658','12216','10649','6910','21731','21609','622','21693','21677','137','17437','10657','201','13572','4268','23619','14404','10463','23606']}];
-const mz=k=>INFO[k].h?1:0;
-const TN={s:'',d:'نص الدليل من طبعة الشاملة، وصُحح ما فيها من أخطاء الطباعة وضُبط بالشكل على متنه المطبوع مع حاشية «فتح وهاب المآرب». و«مسلك الراغب» المتاح ينتهي عند باب الوكالة.',z:'نص الزاد من تحقيق العسكر، وضُبط بالشكل على متنه في «الروض المربع»، وخطبته من الروض. و«الشرح الممتع» لابن عثيمين معاصر، يذكر المذهب ثم قد يختار غيره.'};
+ {t:'الحنابلة',m:'dz',o:['96876','30147','5463','30066','97809','147658','12216','10649','6910','21731','21609','622','21693','21677','137','17437','10657','201','13572','4268','23619','14404','10463','23606']},
+ {t:'المالكية',m:'nqk',o:['14249','21589','21597','21597h','7441','14556','14555','21604','21604h','91','91h','21614','21611','569','21607','1717','14442','7367','6193','1722','6684','551','122401','122406','132524','17350','1464','133357','39','20855','23632','23626']}];
+const mz=k=>INFO[k].h||0;
+/* chapters whose commentary was trimmed */
+const CN={'q0':'حُذف من شروح هذه الخطبة ما فيها من التقريرات الكلامية، وموضعه علامة […].','q1':'المتن هنا كما هو. وحُذف من شروحه الكلام الأشعري في الصفات والقدر ونحوها، وموضعه علامة […]، فلا شرح لبعض الجمل.'};
+const bare=y=>y[3].every(p=>!(Array.isArray(p)?p[0]:p).replace(/[\s.…\[\]\u0001-\u0003]/g,''));
+const TN={s:'',d:'نص الدليل من طبعة الشاملة، وصُحح ما فيها من أخطاء الطباعة وضُبط بالشكل على متنه المطبوع مع حاشية «فتح وهاب المآرب». و«مسلك الراغب» المتاح ينتهي عند باب الوكالة.',z:'نص الزاد من تحقيق العسكر، وضُبط بالشكل على متنه في «الروض المربع»، وخطبته من الروض. و«الشرح الممتع» لابن عثيمين معاصر، يذكر المذهب ثم قد يختار غيره.',n:'حُذفت مقدمة المنظومة العقدية كلها مع شرحها، فبعد الخطبة مقدمة الأصول ثم كتاب الطهارة.',q:'باب العقيدة باقٍ بنصه في المتن، وحُذف من شروحه الكلام الأشعري. النص مقابل على متن الرسالة في شروحها المطبوعة.',k:'النص مقابل على متن المختصر في شروحه المطبوعة، وضُبط بالشكل منها. و«مواهب الجليل» يتكلم على بعض العبارات دون بعض.'};
 const G=['شروح المتن','كتب المذهب','كتب الحديث','آيات الأحكام'];
 let store={}; try{store=JSON.parse(localStorage.getItem('mutun')||'{}')||{}}catch{}
 const save=()=>{try{localStorage.setItem('mutun',JSON.stringify(store))}catch{}};
@@ -177,7 +184,7 @@ const toast=t=>{const o=$('toast');o.textContent=t;o.hidden=false;clearTimeout(t
 async function get(f){
   const v=f.startsWith('v/'),[n,i]=v?[f.slice(2)]:IX.p[f]; /* each data file holds several chapters, one per line */
   if(!cache.has(n)){
-    cache.set(n,fetch(furl(n)).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}));
+    cache.set(n,fetch(furl(n)).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(unpack));
     cache.get(n).catch(()=>cache.delete(n));
     if(cache.size>24)cache.delete(cache.keys().next().value);
   }
@@ -197,13 +204,13 @@ function home(){
   <ul class="rows" id="res"></ul>
   <button type="button" class="more" data-go="kutub-0">الكتب الظاهرة وترتيبها</button>
   <footer>${MZ.map(z=>`<h2>كتب ${z.t}</h2>${G.map((g,i)=>`<p><b>${g}:</b> ${z.o.filter(b=>IX.b[b].g===i).map(b=>`${E(IX.b[b].f||IX.b[b].t)} ل${E(IX.b[b].a).replace(/^ال/,'ل')}`).join('، ')}.</p>`).join('')}`).join('')}
-  <p>المذهبان مفصولان: لا يظهر تحت متون الشافعية إلا كتب الشافعية، ولا تحت متون الحنابلة إلا كتب الحنابلة، وكذلك كتب الحديث وكتب التفسير بحسب مذهب مؤلفها.</p>
+  <p>المذاهب مفصولة: لا يظهر تحت متون كل مذهب إلا كتب أهله، وكذلك كتب الحديث وكتب التفسير بحسب مذهب مؤلفها.</p>
   <h2>كيف رُبطت النصوص</h2>
   <p>شروح المتن نفسه موضوعة تحت عبارتها كما رتبها الشارح. أما كتب المذهب وكتب الحديث فليست شروحًا لهذه المتون، فاختيرت مواضعها آليًا بحسب المسألة، وقد يقع فيها موضع بعيد عن المقصود أو يفوت موضع مهم. ارجع إلى رابط الصفحة عند الحاجة إلى السياق.</p>
   <p>محل الشاهد: يُقتصر من الآية وكلام المفسر وشرح الحديث على ما يتصل بالمسألة، بلفظه دون تصرف، وعلامة … موضع ما طُوي. عُيّن موضع الآية يدويًا، واختير موضع التفسير والشرح آليًا فقد يفوته المقصود، وتحت كل نص زر يعرضه كاملًا.</p>
   <p>آيات الأحكام: رُبطت كل آية بأبوابها وبالجمل التي تذكر مسألتها آليًا، ووُضع تحتها كلام المفسر عليها. ليس لكل مفسر كلام على كل آية. ونص الآيات من <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل</a>.</p>
   <p>حُذفت من الشروح التقريرات العقدية على طريقة الأشاعرة، وعلامة […] في النص موضع الحذف.</p>
-  <p class="note">النصوص منقولة من المكتبة الشاملة، ومتن السفينة وكاشفة السجا من موقع fatihsyuhud.org. لم تُقابل على المطبوع، فقد يبقى فيها خطأ طباعي من المصدر. متن أبي شجاع صُحح في مواضع يسيرة على فتح القريب والإقناع. عناوين الفصول وتقسيم الجمل للتيسير وليست كلها من المتن. ${TN.d} ${TN.z} حواشي المحققين غير منقولة.</p></footer></div>`;
+  <p class="note">النصوص منقولة من المكتبة الشاملة، ومتن السفينة وكاشفة السجا من موقع fatihsyuhud.org. لم تُقابل على المطبوع، فقد يبقى فيها خطأ طباعي من المصدر. متن أبي شجاع صُحح في مواضع يسيرة على فتح القريب والإقناع. عناوين الفصول وتقسيم الجمل للتيسير وليست كلها من المتن. ${TN.d} ${TN.z} ${TN.n} ${TN.q} ${TN.k} حواشي المحققين غير منقولة.</p></footer></div>`;
   const q=$('q'),res=$('res'),seg=()=>app.querySelectorAll('[data-sc]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sc===QS.scope)); let tm;
   app.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{QS.scope=+b.dataset.sc;seg();q.oninput()});
   q.value=QS.t; seg(); if(QS.t)setTimeout(()=>q.oninput());
@@ -240,7 +247,8 @@ const para=x=>{const a=Array.isArray(x),s=a?x[0]:x,h=s.startsWith('\u0003');
   return (a?`<i>[ص ${AR(x[1])}]</i> `:'')+(h?`<span class="hd">${E(V(s.slice(1)))}</span>`:E(V(s)).replace(/\u0001/g,'<b>').replace(/\u0002/g,'</b>'))};
 const plain=s=>s.replace(/[\u0001-\u0003]/g,'');
 const vol=(v,n)=>[v&&v!=='0'?'ج '+AR(v):'',n?'ص '+AR(n):''].filter(Boolean).join('، ');
-const url=(b,p)=>b==='K'?IX.u[p]:`https://shamela.ws/book/${encodeURIComponent(b)}/${encodeURIComponent(p)}`;
+const unpack=async j=>typeof j==='string'?new Response(new Blob([Uint8Array.from(atob(j),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).json():j; /* text files are gzip in base64 */
+const url=(b,p)=>b==='K'?IX.u[p]:`https://shamela.ws/book/${parseInt(b)}/${encodeURIComponent(p)}`;
 const src=(b,y,ids)=>`<p class="src"><span>${E(IX.b[b].t)}${vol(y[0],y[1])?'، '+vol(y[0],y[1]):''}</span><a href="${E(url(b,y[2]))}" target="_blank" rel="noopener">افتح الصفحة في المصدر</a><button type="button" data-copy="${ids}">نسخ النص مع العزو</button></p>`;
 
 /* books that have something for this place: {book:[block indexes]} */
@@ -250,7 +258,7 @@ function found(a,x,j,k){
     if(!own.has(b))continue;
     if(k==='r')v=b==='12216'?{b:v.b,m:a.h}:{b:v.b,m:a.z.map(q=>v.m[q])}; /* the Rawd shares the Zad's chapters */
     let ids; if(j<0)ids=v.b.map((_,i)=>i); else{const z=v.m[j];ids=Array.isArray(z)?z:z<0?[]:[z]}
-    if(ids.length)o[b]={v,ids};
+    ids=ids.filter(q=>!bare(v.b[q])); if(ids.length)o[b]={v,ids};
   }
   const y=IX.y[cur.k+cur.i]; /* verses of ahkam: those tied to the sentence first, then the chapter's own */
   if(y){
@@ -273,7 +281,7 @@ async function read(k,i,j,want){
   const body=S=>long?`<p class="m long">${S.map((s,q)=>`<button type="button" data-go="${k}-${i+1}-${q+1}">${mk(s)}</button>`).join(' ')}</p>`:`<p class="m${S[j].length>160?' long':''}">${mk(S[j])}</p>`;
   let mt='<p class="note">يجري فتح النص</p>',clip=false;
   if(!sh){mt=body(f[2]);clip=long&&f[2].join(' ').length>420}
-  app.innerHTML=`<section class="matn"><div class="wrap"><p class="crumb">${E(f[0])}، ${E(f[1])}</p><div id="mt" class="${clip?'clip':''}${sh?' rawd':''}">${mt}</div>${clip?'<button type="button" class="more" id="mm">اعرض المتن كاملًا</button>':''}${long?`<p class="crumb" style="margin:6px 0 0">المس أي جملة لترى ${sh?'حاشيتها':'شرحها'} وحدها.</p>`:''}<button type="button" class="more" id="sh">${long?'مشاركة الباب':'مشاركة الجملة'}</button></div></section>
+  app.innerHTML=`<section class="matn"><div class="wrap"><p class="crumb">${E(f[0])}، ${E(f[1])}</p><div id="mt" class="${clip?'clip':''}${sh?' rawd':''}">${mt}</div>${clip?'<button type="button" class="more" id="mm">اعرض المتن كاملًا</button>':''}${CN[k+i]?`<p class="note">${CN[k+i]}</p>`:''}${long?`<p class="crumb" style="margin:6px 0 0">المس أي جملة لترى ${sh?'حاشيتها':'شرحها'} وحدها.</p>`:''}<button type="button" class="more" id="sh">${long?'مشاركة الباب':'مشاركة الجملة'}</button></div></section>
   <nav class="tabs" aria-label="الشروح"><div class="wrap"><div class="groups" id="grp"></div><div class="chips" id="chips"></div></div></nav>
   <div class="wrap"><article id="art"><p class="note">يجري فتح الشروح</p></article></div>
   <div class="pager"><div class="wrap"><button type="button" id="pv">السابق</button><span id="ps"></span><button type="button" id="nx">التالي</button></div></div>`;
@@ -305,7 +313,7 @@ function draw(second){
   if(!landed&&(!cur.sel||!F[cur.sel])){
     if(!second||!cur.sel){const w=store.bk[z];cur.sel=F[w]?w:(!cur.x&&w&&IX.b[w]&&IX.b[w].g>0?have[0]:have.find(b=>IX.b[b].g===(IX.b[w]?.g??0))||have[0])}}
   else if(second&&F[store.bk[z]]&&!cur.touched)cur.sel=store.bk[z];
-  tabs(); if(!second||cur.sel!==cur.drawn)text(); else nextBtn();
+  tabs(); if(!second||!cur.sel||cur.sel!==cur.drawn)text(); else nextBtn();
 }
 function tabs(){
   const {have,sel}=cur,g=sel?IX.b[sel].g:0;
@@ -321,7 +329,7 @@ function pick(b){
 }
 async function text(){
   const b=cur.sel,art=$('art'); cur.drawn=b;
-  if(!b){art.innerHTML=cur.x?'<p class="note">لا يوجد لهذا الموضع نص في الكتب المجموعة.</p>':'<p class="note">يجري فتح الشروح</p>';return}
+  if(!b){art.innerHTML=cur.x?`<p class="note">${CN[cur.k+cur.i]?'حُذف كلام الشراح على هذه الجملة، لأنه في مسائل الصفات والقدر على طريقة الأشاعرة.':'لا يوجد لهذا الموضع نص في الكتب المجموعة.'}</p>`:'<p class="note">يجري فتح الشروح</p>';return}
   if(IX.b[b].g===3)return ayat(b);
   const {v,ids}=cur.F[b],B=IX.b[b],n=cur.a.s.length; let w='';
   if(cur.j>=0&&B.g===0&&!Array.isArray(v.m[cur.j])){
@@ -408,7 +416,7 @@ const hid=b=>!!store.hid?.[b];
 function books(z){
   head('الكتب وترتيبها'); const L=order(z);
   app.innerHTML=`<div class="wrap"><div class="modes" role="group" aria-label="المذهب">${MZ.map((m,i)=>`<button type="button" data-go="kutub-${i}" aria-pressed="${i===z}"><b>كتب ${m.t}</b></button>`).join('')}</div>
-  <p class="note">أخفِ ما لا تريده، وقدّم ما تبدأ به. يُحفظ اختيارك على هذا الجهاز، ولا يغير المذهب الآخر.</p>
+  <p class="note">أخفِ ما لا تريده، وقدّم ما تبدأ به. يُحفظ اختيارك على هذا الجهاز، ولا يغير المذهبين الآخرين.</p>
   ${G.map((g,i)=>{const S=L.filter(b=>IX.b[b].g===i);return `<h2>${g}</h2><ul class="bk">${S.map((b,q)=>`<li class="${hid(b)?'off':''}"><span><b>${E(IX.b[b].t)}</b><small>${E(IX.b[b].a)}</small></span><button type="button" data-mv="${b},-1" ${q?'':'disabled'} aria-label="قدّم ${E(IX.b[b].t)}">▲</button><button type="button" data-mv="${b},1" ${q<S.length-1?'':'disabled'} aria-label="أخّر ${E(IX.b[b].t)}">▼</button><button type="button" data-hd="${b}" aria-pressed="${!hid(b)}">${hid(b)?'مخفي':'ظاهر'}</button></li>`).join('')}</ul>`}).join('')}
   <button type="button" class="more" id="rs">أعد الترتيب الأصلي وأظهر الجميع</button><p></p></div>`;
   const again=()=>{save();const y=scrollY;books(z);scrollTo(0,y)};
@@ -432,7 +440,7 @@ function prompt2(t){const a=document.createElement('textarea');a.value=t;a.readO
 const norm2=s=>s.replace(/[\u064b-\u065f\u0670\u0640\u0001-\u0003]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'');
 const PX=['وبال','فبال','وال','فال','بال','كال','ولل','فلل','ال','لل'];
 const stem=w=>{for(const p of PX)if(w.startsWith(p)&&w.length-p.length>=3)return w.slice(p.length);return w};
-const hsh=w=>{let x=2166136261;for(let i=0;i<w.length;i++)x=Math.imul(x^w.charCodeAt(i),16777619)>>>0;return x%96};
+const hsh=w=>{let x=2166136261;for(let i=0;i<w.length;i++)x=Math.imul(x^w.charCodeAt(i),16777619)>>>0;return x};
 const alt=w=>'وفبلك'.includes(w[0])&&w.length>=5?[w,w.slice(1)]:[w];
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const toks=s=>(norm2(s).match(/[\u0621-\u064a]+/g)||[]).map(stem);
@@ -449,7 +457,7 @@ async function find(z,str){
   const D=await dtab(z),all=toks(str),T=all.map((w,o)=>[w,o]).filter(([w])=>w.length>1&&!D.s.has(w)).slice(0,8);
   if(!T.length)return {T:[],R:[]};
   KEYS??=IX.m.flatMap(m=>m.f.map((_,i)=>[m.id,i])); BL??=Object.keys(IX.b);
-  const L=await Promise.all(T.map(async([w])=>{const M=new Map();for(const x of alt(w)){const s=(await get('v/q'+z+hsh(x)))[x];if(s)plist(s,M)}return M}));
+  const L=await Promise.all(T.map(async([w])=>{const M=new Map();for(const x of alt(w)){const s=(await get('v/q'+z+'_'+hsh(x)%(z==='m'?48:32)))[x];if(s)plist(s,M)}return M}));
   const base=L.reduce((a,b)=>b.size<a.size?b:a),R=[],words=T.map(t=>t[0]);
   const near=new Set(KEYS.flatMap(([k,i],q)=>toks(matn(k).f[i][1]).some(w=>words.includes(w))?[q]:[]));
   for(const d of base.keys()){
@@ -475,17 +483,17 @@ async function passage([c,b,q]){
   else y=(await get(k+i+(g?'x':''))).c[B].b[q];
   return y;
 }
-const QS={t:'',scope:0,f:[null,null],n:[6,6],r:null};
+const QS={t:'',scope:0,f:[null,null,null],n:[6,6,6],r:null};
 async function deep(out){
   const str=QS.t,id=deep.n=(deep.n||0)+1;
   if(toks(str).join('').length<3){out.innerHTML=str?'<li class="note">اكتب كلمة من ثلاثة أحرف فأكثر.</li>':'';return}
   if(QS.r?.str!==str){
     out.innerHTML='<li class="note">يجري البحث في الشروح</li>';
-    try{const r=await Promise.all(['s','h'].map(z=>find(z,str).catch(()=>null)));if(!r[0]&&!r[1])throw 0;if(id!==deep.n)return;QS.r={str,r};QS.f=[null,null];QS.n=[6,6]}
+    try{const r=await Promise.all(['s','h','m'].map(z=>find(z,str).catch(()=>null)));if(!r.some(Boolean))throw 0;if(id!==deep.n)return;QS.r={str,r};QS.f=[null,null,null];QS.n=[6,6,6]}
     catch{if(id===deep.n)out.innerHTML='<li class="note">تعذر البحث. تحقق من الاتصال ثم أعد المحاولة.</li>';return}
   }
   const {r}=QS.r;
-  if(!(r[0]||r[1]).T.length){out.innerHTML='<li class="note">هذه الكلمات في أكثر المواضع. زد كلمة تخص المسألة.</li>';return}
+  if(!r.find(Boolean).T.length){out.innerHTML='<li class="note">هذه الكلمات في أكثر المواضع. زد كلمة تخص المسألة.</li>';return}
   out.innerHTML=MZ.map((m,z)=>{
     if(!r[z])return `<li><h3>${m.t}</h3><p class="note">فهرس هذا القسم غير متاح الآن. يحتاج إلى اتصال أو تنزيل.</p></li>`;
     const A=r[z].R,cg=[0,1,2,3].map(g=>A.filter(x=>IX.b[BL[x[2][1]]].g===g).length),S=QS.f[z]===null?A:A.filter(x=>IX.b[BL[x[2][1]]].g===QS.f[z]);
@@ -518,7 +526,7 @@ const furl=n=>'d/'+n+'.json'+(IX.h?'?v='+IX.h[n][0]:'');
 function files(k,p){
   const U=s=>[...new Set(matn(k).f.map((_,i)=>IX.p[k+i+s][0]))];
   if(p<2)return p?[...U('x'),...U('e')]:U('');
-  const N=Object.keys(IX.h),z=mz(k); if(p===3)return N.filter(n=>n.startsWith(z?'qh':'qs'));
+  const N=Object.keys(IX.h),z=mz(k); if(p===3)return N.filter(n=>n.startsWith(['qs','qh','qm'][z]));
   return ['vt',...U('e'),...N.filter(n=>{const m=/^v(\d+)_/.exec(n);return m&&MZ[z].o.includes(m[1])})];
 }
 const mb=n=>AR(Math.max(1,Math.round(n/1e6)))+' م.ب';
@@ -554,7 +562,7 @@ function dlbox(k){
 }
 
 function route(){
-  const h=location.hash.slice(1),p=/^([smadz])(?:-(\d+))?(?:-(\d+))?(?:\/(\w+)\/(\d+)(?:\/(.*))?)?$/.exec(h),kb=/^kutub-([01])$/.exec(h);
+  const h=location.hash.slice(1),p=/^([smadznqk])(?:-(\d+))?(?:-(\d+))?(?:\/(\w+)\/(\d+)(?:\/(.*))?)?$/.exec(h),kb=/^kutub-([012])$/.exec(h);
   if(kb){books(+kb[1]);scrollTo(0,0);return}
   if(!p){home();const y=QS.y||0;QS.y=0;if(y)setTimeout(()=>scrollTo(0,y),60);else scrollTo(0,0);return}
   books.b=h.split('/')[0];
@@ -577,7 +585,7 @@ $('fm').onclick=()=>fs(-2);$('fp').onclick=()=>fs(2);
 const tk=()=>{$('tk').textContent=store.tk?'ظاهر':'مخفي';$('tk').setAttribute('aria-pressed',store.tk)};tk();
 $('tk').onclick=()=>{store.tk=!store.tk;save();tk();if(cur?.a&&$('art')){const y=scrollY;text();scrollTo(0,y)}};
 addEventListener('hashchange',()=>IX&&route());
-fetch('index.json?v=17b93bba').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{IX=j;route();if(OFF()){navigator.serviceWorker.register('sw.js').catch(()=>{});if(store.dl&&Object.keys(store.dl).length&&navigator.onLine)sync().catch(()=>{})}}).catch(()=>{$('load')&&($('load').textContent='تعذر فتح المتون. أعد تحميل الصفحة.')});
+fetch('index.json?v=ba94150c').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{IX=j;route();if(OFF()){navigator.serviceWorker.register('sw.js').catch(()=>{});if(store.dl&&Object.keys(store.dl).length&&navigator.onLine)sync().catch(()=>{})}}).catch(()=>{$('load')&&($('load').textContent='تعذر فتح المتون. أعد تحميل الصفحة.')});
 }
 </script>
 </body>
