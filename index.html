@@ -577,7 +577,7 @@ $('fm').onclick=()=>fs(-2);$('fp').onclick=()=>fs(2);
 const tk=()=>{$('tk').textContent=store.tk?'ظاهر':'مخفي';$('tk').setAttribute('aria-pressed',store.tk)};tk();
 $('tk').onclick=()=>{store.tk=!store.tk;save();tk();if(cur?.a&&$('art')){const y=scrollY;text();scrollTo(0,y)}};
 addEventListener('hashchange',()=>IX&&route());
-fetch('index.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{IX=j;route();if(OFF()){navigator.serviceWorker.register('sw.js').catch(()=>{});if(store.dl&&Object.keys(store.dl).length&&navigator.onLine)sync().catch(()=>{})}}).catch(()=>{$('load')&&($('load').textContent='تعذر فتح المتون. أعد تحميل الصفحة.')});
+fetch('index.json?v=17b93bba').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{IX=j;route();if(OFF()){navigator.serviceWorker.register('sw.js').catch(()=>{});if(store.dl&&Object.keys(store.dl).length&&navigator.onLine)sync().catch(()=>{})}}).catch(()=>{$('load')&&($('load').textContent='تعذر فتح المتون. أعد تحميل الصفحة.')});
 }
 </script>
 </body>
